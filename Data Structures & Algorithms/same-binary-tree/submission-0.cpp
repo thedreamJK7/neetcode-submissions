@@ -11,26 +11,13 @@
  */
 
 class Solution {
-private:
-    int helper(TreeNode* p, TreeNode* q) {
-        if (p == 0 || q == 0){
-            if (p == q) {
-                return 1;
-            } else {
-                return 0;
-            }
-        } else if (p->val != q->val) {
-            return 0;
-        }
-        int l = helper(p->left, q->left);
-        int r = helper(p->right, q->right);
-        return (l && r ? 1 : 0);
-    };
 public:
     bool isSameTree(TreeNode* p, TreeNode* q) {
-       if (helper(p, q)) {
-            return true;
-       }
-       return false;
+        if (!p && !q) return true;
+        if (p && q && p->val == q->val) {
+            return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+        } else {
+            return false;
+        }
     }
 };
