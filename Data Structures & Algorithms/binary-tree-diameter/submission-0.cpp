@@ -12,21 +12,18 @@
 
 class Solution {
 public:
-    int m_d = 0;
-    int recuresiveTree(TreeNode* root) {
-        int l_h;
-        int r_h;
-        int d;
-        if (root == nullptr) return 0;
-        l_h = recuresiveTree(root->left);
-        r_h = recuresiveTree(root->right);
-        d = l_h + r_h;
-        if (m_d < d)
-            m_d = d;
-        return (1 + max(l_h, r_h));
+    int traverse(TreeNode* root, int& res) {
+        if (!root) {
+            return 0;
+        }
+        int left = traverse(root->left, res);
+        int right = traverse(root->right, res);
+        res = max(res, left + right);
+        return (1 + max(left, right));
     }
     int diameterOfBinaryTree(TreeNode* root) {
-        int r = recuresiveTree(root);
-        return (m_d);
+        int res = 0;
+        traverse(root, res);
+        return res;
     }
 };
