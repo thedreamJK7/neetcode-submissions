@@ -11,32 +11,24 @@
  */
 
 class Solution {
-private:
+public:
     bool isSameTree(TreeNode* p, TreeNode* q) {
-        if (p == 0 || q == 0){
-            if (p == q) {
-                return true;
-            } else {
-                return false;
-            }
-        } else if (p->val != q->val) {
+        if (!p && !q) return true;
+        if (p && q && p->val == q->val) {
+            return isSameTree(p->left, q->left) && 
+            isSameTree(p->right, q->right);
+        } else {
             return false;
         }
-        return (isSameTree(p->left, q->left) && isSameTree(p->right, q->right));
-    }
-    bool issubroot = false;
-public:
-    bool helper(TreeNode* root, TreeNode* subRoot) {
+    };
+    bool isSubtree(TreeNode* root, TreeNode* subRoot) {
         if (!root) {
             return false;
         }
-        if (root->val == subRoot->val && !issubroot) {
-            issubroot = isSameTree(root, subRoot);
+        if (root->val == subRoot->val && isSameTree(root, subRoot)) {
+            return true;
+        } else {
+            return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot); 
         }
-        return (helper(root->left, subRoot) || helper(root->right, subRoot));
-    }
-    bool isSubtree(TreeNode* root, TreeNode* subRoot) {
-        helper(root, subRoot);
-        return issubroot;
     }
 };
