@@ -1,16 +1,13 @@
 class Solution {
 public:
     bool hasDuplicate(vector<int>& nums) {
-        vector<int> dup;
-        int size = nums.size();
-        int i = 0;
-        while (size > i) {
-            auto it = find(dup.begin(), dup.end(), nums[i]);
-            if (dup.end() != it) {
+        unordered_set<int> n;
+        for(auto it: nums) {
+            // alternative count() which built in and return 0 if elem is already inside of set, otherwise 1
+            if (n.find(it) != n.end()) {
                 return true;
             }
-            dup.push_back(nums[i]);
-            i++;
+            n.insert(it);
         }
         return false;
     }
