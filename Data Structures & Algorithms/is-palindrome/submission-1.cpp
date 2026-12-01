@@ -1,18 +1,20 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        string nStr;
-        for (char c: s) {
-            if (isalnum(c))
-                nStr += tolower(c);
+        string n;
+        for (auto it: s) {
+            if (isalnum(it)) {
+                n += toupper(it);
+            }
         }
-        cout << nStr;
-        int i = 0, j = nStr.size() - 1;
-        while (i < j) {
-            if (nStr[i] != nStr[j])
+        int l = 0;
+        int r = n.size() - 1;        
+        while (r > l) {
+            if (n[r] != n[l]) {
                 return false;
-            i++;
-            j--;
+            }
+            l++;
+            r--;
         }
         return true;
     }
