@@ -12,35 +12,24 @@
 class Solution {
 public:
     void reorderList(ListNode* head) {
-        ListNode *fast = head;
-        ListNode *slow = head;
-
-        /* Reaching the half of the list */
-        while (fast && fast->next) {
-            slow = slow->next;
-            fast = fast->next->next;
+        vector<int> tmp;
+        ListNode* tmpHead = head;
+        while (tmpHead) {
+            tmp.push_back(tmpHead->val);
+            tmpHead = tmpHead->next;
         }
-
-        /* Reversing the hal of the list  */
-        ListNode *prev = nullptr;;
-        ListNode *current;
-        while (slow) {
-            current = slow->next;
-            slow->next = prev;
-            prev = slow;
-            slow = current;
-        }
-        ListNode *firstHalfCurrent = head;
-        ListNode *secondHalfCurrent = prev;
-        while (secondHalfCurrent && secondHalfCurrent->next) {
-            ListNode* firstHalfNext = firstHalfCurrent->next;
-            ListNode* secondHalfNext = secondHalfCurrent->next;
-
-            firstHalfCurrent->next = secondHalfCurrent;
-            secondHalfCurrent->next = firstHalfNext;
-
-            firstHalfCurrent = firstHalfNext;
-            secondHalfCurrent = secondHalfNext;     
+        int right = tmp.size() - 1;
+        int left = 0;
+        ListNode* helper = head;
+        while (right >= left) {
+            helper->val = tmp[left];
+            helper = helper->next;
+            left++;
+            if (right >= left) {
+                helper->val = tmp[right];
+                helper = helper->next;
+                right--;
+            }
         }
     }
 };
