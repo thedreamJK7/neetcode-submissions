@@ -17,20 +17,18 @@ public:
 class Solution {
 public:
     Node* copyRandomList(Node* head) {
-        Node *tmp = head;
-        unordered_map<Node*, Node*> deepCopy;
+        unordered_map<Node*, Node*> hashMap;
+        Node* tmp = head;
         while (tmp) {
-            deepCopy.insert({tmp, new Node(tmp->val)});
+            hashMap[tmp] = new Node(tmp->val);
             tmp = tmp->next;
         }
-        Node *current = head;
-        Node *ret = deepCopy[current]; 
-        while (current) {
-            deepCopy[current]->next = deepCopy[current->next];
-            deepCopy[current]->random = deepCopy[current->random];
-            current = current->next;
+        tmp = head;
+        while(tmp) {
+            hashMap[tmp]->next = hashMap[tmp->next];
+            hashMap[tmp]->random = hashMap[tmp->random];
+            tmp = tmp->next;
         }
-
-        return ret;
+        return hashMap[head];
     }
 };
