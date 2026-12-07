@@ -1,15 +1,12 @@
 class Solution {
 public:
     int findDuplicate(vector<int>& nums) {
-        vector<int> dup;
-        int i = 0;
-        while (nums[i]) {
-            auto it = find(dup.begin(), dup.end(), nums[i]);
-            if (it != dup.end()) {
-                return nums[i];
+        unordered_set<int> dupl;
+        for (auto it: nums) {
+            if (dupl.find(it) != dupl.end()) {
+                return it;
             }
-            dup.push_back(nums[i]);
-            i++;
+            dupl.insert(it);
         }
         return 0;
     }
